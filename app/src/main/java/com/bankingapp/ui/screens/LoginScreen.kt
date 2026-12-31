@@ -52,8 +52,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(
-  viewModel: LoginViewModel = hiltViewModel(),
-  onLogin: () -> Unit
+  viewModel: LoginViewModel = hiltViewModel(), onLogin: () -> Unit
 ) {
   val state by viewModel.uiState.collectAsState()
   var passwordVisible by rememberSaveable { mutableStateOf(false) }
@@ -78,14 +77,13 @@ fun LoginScreen(
     unfocusedTrailingIconColor = MaterialTheme.colorScheme.onSurface,
     cursorColor = MaterialTheme.colorScheme.primary
   )
-
+  
   Column(
     modifier = Modifier
       .fillMaxSize()
       .verticalScroll(rememberScrollState())
       .imePadding()
-      .padding(horizontal = 24.dp, vertical = 48.dp),
-    verticalArrangement = Arrangement.Center
+      .padding(horizontal = 24.dp, vertical = 48.dp), verticalArrangement = Arrangement.Center
   ) {
     Icon(
       imageVector = Icons.Filled.AccountBalance,
@@ -94,7 +92,9 @@ fun LoginScreen(
       modifier = Modifier.size(52.dp)
     )
     Spacer(Modifier.height(24.dp))
-    Text("Welcome back", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+    Text(
+      "Welcome back", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold
+    )
     Text(
       "Sign in to view your account summary.",
       style = MaterialTheme.typography.bodyLarge,
@@ -132,8 +132,7 @@ fun LoginScreen(
       },
       singleLine = true,
       keyboardOptions = KeyboardOptions(
-        keyboardType = KeyboardType.Password,
-        imeAction = ImeAction.Done
+        keyboardType = KeyboardType.Password, imeAction = ImeAction.Done
       ),
       keyboardActions = KeyboardActions(onDone = {
         keyboardController?.hide()
@@ -152,15 +151,13 @@ fun LoginScreen(
               passwordBringIntoViewRequester.bringIntoView()
             }
           }
-        }
-    )
+        })
     Spacer(Modifier.height(20.dp))
     Button(
       onClick = {
         keyboardController?.hide()
         viewModel.login(onLogin)
-      },
-      modifier = Modifier.fillMaxWidth()
+      }, modifier = Modifier.fillMaxWidth()
     ) {
       Text(
         "Log in",

@@ -17,7 +17,7 @@ fun BankingNavigation() {
   val navController = rememberNavController()
   val sessionViewModel: SessionViewModel = hiltViewModel()
   val isLoggedIn by sessionViewModel.isLoggedIn.collectAsState()
-
+  
   NavHost(
     navController = navController,
     startDestination = if (isLoggedIn) Routes.MAIN else Routes.LOGIN

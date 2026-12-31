@@ -23,32 +23,26 @@ class HomeViewModel @Inject constructor(
   val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
   private var loadJob: Job? = null
   private var refreshCooldownJob: Job? = null
-
+  
   init {
     loadCustomer(initialLoad = true)
   }
-
+  
   fun loadCustomer(initialLoad: Boolean = false) {
     if (!initialLoad && !_uiState.value.isRefreshEnabled) return
     if (loadJob?.isActive == true) return
     refreshCooldownJob?.cancel()
     _uiState.value = _uiState.value.copy(
-      isLoading = true,
-      error = null,
-      isRefreshEnabled = false
+      isLoading = true, error = null, isRefreshEnabled = false
     )
     loadJob = viewModelScope.launch {
-      runCatching { withTimeout(8_000) { repository.getPrimaryCustomer() } }
-        .onSuccess {
+      runCatching { withTimeout(8_000) { repository.getPrimaryCustomer() } }.onSuccess {
           _uiState.value = HomeUiState(
-            isLoading = false,
-            customer = it
+            isLoading = false, customer = it
           )
-        }
-        .onFailure {
+        }.onFailure {
           _uiState.value = HomeUiState(
-            isLoading = false,
-            error = if (it is TimeoutCancellationException) {
+            isLoading = false, error = if (it is TimeoutCancellationException) {
               "The request took too long. Check your connection and try again."
             } else {
               it.message ?: "Unable to load your details. Please try again."
@@ -58,7 +52,7 @@ class HomeViewModel @Inject constructor(
       startRefreshCooldown()
     }
   }
-
+  
   private fun startRefreshCooldown() {
     refreshCooldownJob?.cancel()
     refreshCooldownJob = viewModelScope.launch {
@@ -66,7 +60,7 @@ class HomeViewModel @Inject constructor(
       _uiState.value = _uiState.value.copy(isRefreshEnabled = true)
     }
   }
-
+  
   private companion object {
     const val REFRESH_COOLDOWN_MILLIS = 2_000L
   }

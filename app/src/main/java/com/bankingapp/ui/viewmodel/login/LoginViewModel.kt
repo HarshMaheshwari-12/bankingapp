@@ -19,15 +19,15 @@ class LoginViewModel @Inject constructor(
 ) : ViewModel() {
   private val _uiState = MutableStateFlow(LoginUiState())
   val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
-
+  
   fun updateUsername(value: String) {
     _uiState.update { it.copy(username = value, error = null) }
   }
-
+  
   fun updatePassword(value: String) {
     _uiState.update { it.copy(password = value, error = null) }
   }
-
+  
   fun login(onSuccess: () -> Unit) {
     when (val result = authenticator.authenticate(uiState.value.username, uiState.value.password)) {
       LoginResult.Success -> {
@@ -35,6 +35,7 @@ class LoginViewModel @Inject constructor(
         _uiState.update { it.copy(password = "", error = null) }
         onSuccess()
       }
+      
       is LoginResult.Error -> _uiState.update { it.copy(error = result.message) }
     }
   }
