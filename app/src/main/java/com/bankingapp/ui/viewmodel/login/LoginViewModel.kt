@@ -1,21 +1,16 @@
 package com.bankingapp.ui.viewmodel.login
 
 import androidx.lifecycle.ViewModel
-import com.bankingapp.data.LoginResult
 import com.bankingapp.data.MockAuthenticator
 import com.bankingapp.data.MockSessionManager
+import com.bankingapp.data.model.LoginResult
+import com.bankingapp.ui.state.LoginUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import javax.inject.Inject
-
-data class LoginUiState(
-  val username: String = "",
-  val password: String = "",
-  val error: String? = null
-)
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(

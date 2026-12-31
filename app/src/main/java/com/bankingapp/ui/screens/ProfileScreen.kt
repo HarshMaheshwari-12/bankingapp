@@ -24,8 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.bankingapp.data.MockCustomers
-import com.bankingapp.ui.viewmodel.home.HomeUiState
+import com.bankingapp.data.mock.MockCustomers
+import com.bankingapp.ui.state.HomeUiState
 
 @Composable
 fun ProfileScreen(

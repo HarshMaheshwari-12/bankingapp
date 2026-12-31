@@ -9,12 +9,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.bankingapp.ui.screens.LoginScreen
 import com.bankingapp.ui.screens.MainScreen
+import com.bankingapp.ui.navigation.route.Routes
 import com.bankingapp.ui.viewmodel.SessionViewModel
-
-private object Routes {
-  const val LOGIN = "login"
-  const val MAIN = "main"
-}
 
 @Composable
 fun BankingNavigation() {

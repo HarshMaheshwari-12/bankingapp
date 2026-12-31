@@ -1,8 +1,8 @@
 package com.bankingapp
 
 import com.bankingapp.data.NetworkCustomerRepository
-import com.bankingapp.data.UserApi
-import com.bankingapp.data.UserDto
+import com.bankingapp.data.model.UserDto
+import com.bankingapp.data.remote.api.UserApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows

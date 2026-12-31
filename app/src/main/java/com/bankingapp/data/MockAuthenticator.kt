@@ -1,11 +1,7 @@
 package com.bankingapp.data
 
+import com.bankingapp.data.model.LoginResult
 import javax.inject.Inject
-
-sealed interface LoginResult {
-  data object Success : LoginResult
-  data class Error(val message: String) : LoginResult
-}
 
 class MockAuthenticator @Inject constructor() {
   fun authenticate(username: String, password: String): LoginResult {

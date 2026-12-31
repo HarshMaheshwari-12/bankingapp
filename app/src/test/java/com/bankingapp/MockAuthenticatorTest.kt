@@ -1,7 +1,7 @@
 package com.bankingapp
 
-import com.bankingapp.data.LoginResult
 import com.bankingapp.data.MockAuthenticator
+import com.bankingapp.data.model.LoginResult
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

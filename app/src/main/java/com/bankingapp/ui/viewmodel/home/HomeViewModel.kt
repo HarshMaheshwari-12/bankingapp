@@ -2,8 +2,8 @@ package com.bankingapp.ui.viewmodel.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bankingapp.domain.Customer
 import com.bankingapp.domain.CustomerRepository
+import com.bankingapp.ui.state.HomeUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.TimeoutCancellationException
@@ -14,13 +14,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import javax.inject.Inject
-
-data class HomeUiState(
-  val isLoading: Boolean = true,
-  val customer: Customer? = null,
-  val error: String? = null,
-  val isRefreshEnabled: Boolean = false
-)
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(

@@ -1,9 +1,6 @@
-package com.bankingapp.di
+package com.bankingapp.di.module
 
-import com.bankingapp.data.NetworkCustomerRepository
-import com.bankingapp.data.UserApi
-import com.bankingapp.domain.CustomerRepository
-import dagger.Binds
+import com.bankingapp.data.remote.api.UserApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -37,14 +34,4 @@ object NetworkModule {
   @Provides
   @Singleton
   fun provideUserApi(retrofit: Retrofit): UserApi = retrofit.create(UserApi::class.java)
-}
-
-@Module
-@InstallIn(SingletonComponent::class)
-abstract class RepositoryModule {
-  @Binds
-  @Singleton
-  abstract fun bindCustomerRepository(
-    repository: NetworkCustomerRepository
-  ): CustomerRepository
 }

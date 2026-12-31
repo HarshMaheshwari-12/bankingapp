@@ -36,10 +36,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.bankingapp.data.MockAccounts
-import com.bankingapp.domain.Account
-import com.bankingapp.domain.Customer
-import com.bankingapp.ui.viewmodel.home.HomeUiState
+import com.bankingapp.data.mock.MockAccounts
+import com.bankingapp.domain.model.Account
+import com.bankingapp.domain.model.Customer
+import com.bankingapp.ui.state.HomeUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
